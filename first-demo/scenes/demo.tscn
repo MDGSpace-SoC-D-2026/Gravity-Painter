@@ -5,10 +5,10 @@
 
 [node name="Demo" type="Node2D" unique_id=977024843]
 
-[node name="Planet" type="Node2D" parent="." unique_id=1145043372]
+[node name="Planet" type="Node2D" parent="." unique_id=1282654847]
 position = Vector2(500, 250)
 script = ExtResource("1_tqfh0")
 
 [node name="Ball" type="Node2D" parent="." unique_id=122713617]
-position = Vector2(100, 500)
+position = Vector2(100, 480)
 script = ExtResource("2_ba4lm")
