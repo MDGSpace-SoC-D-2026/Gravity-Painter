@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://c62833dlvxa5u"]
 
 [ext_resource type="Script" uid="uid://dlukv73dmqmv4" path="res://scenes/planet.gd" id="1_tqfh0"]
+[ext_resource type="Script" uid="uid://djoghc2p0weuw" path="res://scenes/ball.gd" id="2_ba4lm"]
 
 [node name="Demo" type="Node2D" unique_id=977024843]
 
 [node name="Planet" type="Node2D" parent="." unique_id=1145043372]
 position = Vector2(500, 250)
 script = ExtResource("1_tqfh0")
+
+[node name="Ball" type="Node2D" parent="." unique_id=122713617]
+position = Vector2(100, 500)
+script = ExtResource("2_ba4lm")
