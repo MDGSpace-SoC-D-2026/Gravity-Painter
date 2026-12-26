@@ -4,7 +4,7 @@ extends Node2D
 
 var velocity: Vector2=Vector2(200,0)
 var gravity_strength: float = 50000000.0
-
+ 
 func _draw():
 	draw_circle(Vector2(0,0),10.0,Color.WHITE)
 
