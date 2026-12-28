@@ -12,5 +12,5 @@ position = Vector2(500, 250)
 script = ExtResource("1_tqfh0")
 
 [node name="Ball" type="Node2D" parent="." unique_id=122713617]
-position = Vector2(100, 480)
+position = Vector2(100, 500)
 script = ExtResource("2_ba4lm")

@@ -2,13 +2,18 @@ extends Node2D
 
 @onready var planet: Node2D = $"../Planet"
 
-var velocity: Vector2=Vector2(200,0)
-var gravity_strength: float = 50000000.0
- 
+var velocity: Vector2=Vector2(0,0)
+var gravity_strength: float = 30000000.0
+var is_dragging: bool=false
+var is_launched: bool=false
+var launch_strength: float = 3.0
+
 func _draw():
 	draw_circle(Vector2(0,0),10.0,Color.WHITE)
 
 func _physics_process(delta):
+	if is_launched==false:
+		return
 	var displacement=planet.global_position - global_position
 	var distance= displacement.length()
 	var direction= displacement.normalized()
@@ -16,3 +21,18 @@ func _physics_process(delta):
 	if distance<=250:
 		velocity+=acceleration*delta
 	position+=(velocity*delta)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Drag_ball"):
+		var mouse_position: Vector2 = get_global_mouse_position()
+		var dist_of_mouse_ball: float = global_position.distance_to(mouse_position)
+		if dist_of_mouse_ball<=10 and not is_launched:
+			is_dragging=true
+			print("dragging started")
+	if event.is_action_released("Drag_ball") and is_dragging:
+		var mouse_position: Vector2 = get_global_mouse_position()
+		is_dragging=false
+		is_launched=true
+		print("launched")
+		velocity= (global_position-mouse_position)*launch_strength
+		print("launch Velocity:",velocity)
